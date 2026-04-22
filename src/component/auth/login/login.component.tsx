@@ -10,8 +10,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FaFacebookF, FaGoogle, FaTwitter } from "react-icons/fa6";
 import { UiButton, UiLabelField } from "ui/common";
 import { UiFormTextField } from "ui/form";
+import { useNavigate } from "react-router-dom";
 
 function LoginComponent({ authTypeChange, errorState }: TSignInProps) {
+  const navigate = useNavigate();
   const {
     handleSubmit,
     control,
@@ -21,8 +23,35 @@ function LoginComponent({ authTypeChange, errorState }: TSignInProps) {
     defaultValues: signInFormDefaultValue,
   });
 
-  const onSubmit = (value: any) => {
-    console.log(value);
+  const onSubmit = async (value: TSignInForm) => {
+    try {
+      const response = await fetch(
+        `${process.env.REACT_APP_API_BASE_URL}/users/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(value),
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      if (data["accessToken"]) {
+        localStorage.setItem(
+          "accessToken",
+          JSON.stringify(data["accessToken"])
+        );
+        navigate("/home");
+      }
+    } catch (error) {
+      console.error("Sign-in failed:", error);
+    }
   };
 
   return (

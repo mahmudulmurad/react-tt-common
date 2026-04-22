@@ -1,7 +1,6 @@
-
 import { passwordRegex } from "common/utlis";
 import { TAuthType } from "../auth.type";
-import  {z} from "zod";
+import { z } from "zod";
 import { IErrorError, TState } from "common/decorator";
 
 export type TSignInProps = {
@@ -20,12 +19,7 @@ export const signInFormDefaultValue: TSignInForm = {
   password: "",
 };
 // Sign in form data validation
-export const signInFormValidation =z.object({
-  username: z.string().min(4, 'min 4 characters required').max(20),
-  password: z
-  .string()
-  .min(8, "min 8 characters required")
-  .refine((value) => passwordRegex.test(value), {
-    message: "required capital,small,number & special character",
-  }),
+export const signInFormValidation = z.object({
+  username: z.string().min(4, "min 4 characters required").max(20),
+  password: z.string().min(4, "min 4 characters required").max(20),
 });

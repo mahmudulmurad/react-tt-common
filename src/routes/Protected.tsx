@@ -3,14 +3,11 @@ import { Navigate, PathRouteProps } from "react-router-dom";
 
 interface ProtectedRouteProps extends PathRouteProps {
   element: React.ReactNode;
-  isAuthenticated: boolean;
 }
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
-  element,
-  isAuthenticated,
-}) => {
-  return isAuthenticated ? <>{element}</> : <Navigate to="/" replace />;
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ element }) => {
+  const accessToken = localStorage.getItem("accessToken");
+  return accessToken ? <>{element}</> : <Navigate to="/" replace />;
 };
 
 export default ProtectedRoute;

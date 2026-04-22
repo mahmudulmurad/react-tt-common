@@ -21,12 +21,12 @@ const routes: RouteObject[] = [
   //protected routes
   {
     path: "/home",
-    element: <ProtectedRoute isAuthenticated={true} element={<Home />} />,
+    element: <ProtectedRoute element={<Home />} />,
     caseSensitive: true,
   },
   {
     path: "/card",
-    element: <ProtectedRoute isAuthenticated={true} element={<Vcard />} />,
+    element: <ProtectedRoute element={<Vcard />} />,
     caseSensitive: true,
   },
 
